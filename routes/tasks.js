@@ -1,11 +1,18 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const {getAllTasks, getTaskById, createTask, updateTask, deleteTask} = require('../controllers/taskController');
+const {
+  getAllTasks,
+  getTaskById,
+  createTask,
+  updateTask,
+  deleteTask,
+} = require("../controllers/taskController");
+const auth = require("../middleware/auth"); // Authentication middleware
 
-router.get('/', getAllTasks);
-router.get('/:id', getTaskById);
-router.post('/', createTask);
-router.put('/:id', updateTask);
-router.delete('/:id', deleteTask);  
+router.get("/", auth, getAllTasks);
+router.get("/:id", auth, getTaskById);
+router.post("/", auth, createTask);
+router.put("/:id", auth, updateTask);
+router.delete("/:id", auth, deleteTask);
 
 module.exports = router;
