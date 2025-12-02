@@ -6,8 +6,10 @@ const {
   getUserProfile,
   updateUserProfile,
 } = require("../controllers/userController");
-const auth = require("../middleware/auth"); // Authentication middleware
+const { auth } = require("../middleware/auth"); // Authentication middleware
 
 router.post("/register", registerUser);
 router.post("/login", loginUser);
 router.get("/profile", auth, getUserProfile); // Protected route
+
+module.exports = router;

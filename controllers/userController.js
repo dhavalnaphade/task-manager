@@ -1,15 +1,12 @@
-const User = require("../models/userModel");
-const http = require("../utils/httpStatusCodes");
+const User = require("../models/user");
 const jwt = require("jsonwebtoken");
 
-const login = async (req, res) => {
+const loginUser = async (req, res) => {
   const { email, password } = req.body;
   try {
     const user = await User.findByCredentials(email, password);
     if (!user) {
-      return res
-        .status(http.status.UNAUTHORIZED)
-        .json({ message: "Invalid email or password" });
+      return res.status(401).json({ message: "Invalid email or password" });
     }
 
     //generate token
@@ -20,16 +17,14 @@ const login = async (req, res) => {
     );
 
     res
-      .status(http.status.OK)
+      .status(200)
       .json({ message: "Login successful", token: token, user: user });
   } catch (error) {
-    res
-      .status(http.status.INTERNAL_SERVER_ERROR)
-      .json({ message: error.message });
+    res.status(500).json({ message: error.message });
   }
 };
 
-const register = async (req, res) => {
+const registerUser = async (req, res) => {
   try {
     const user = new User(req.body);
     await user.save();
@@ -42,12 +37,10 @@ const register = async (req, res) => {
     );
 
     res
-      .status(http.status.OK)
+      .status(200)
       .json({ message: "Login successful", token: token, user: user });
   } catch (error) {
-    res
-      .status(http.status.INTERNAL_SERVER_ERROR)
-      .json({ message: error.message });
+    res.status(500).json({ message: error.message });
   }
 };
 
@@ -60,16 +53,14 @@ const getUserProfile = async (req, res) => {
         .status(http.status.NOT_FOUND)
         .json({ message: "User not found" });
     }
-    res.status(http.status.OK).json({ user });
+    res.status(200).json({ user });
   } catch (error) {
-    res
-      .status(http.status.INTERNAL_SERVER_ERROR)
-      .json({ message: error.message });
+    res.status(500).json({ message: error.message });
   }
 };
 
 module.exports = {
-  login,
-  register,
+  loginUser,
+  registerUser,
   getUserProfile,
 };

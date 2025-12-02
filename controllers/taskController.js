@@ -3,11 +3,9 @@ const Task = require("../models/task");
 const getAllTasks = async (req, res) => {
   try {
     const tasks = await Task.find();
-    res.status(http.status.OK).json({ tasks });
+    res.status(200).json({ tasks });
   } catch (error) {
-    res
-      .status(http.status.INTERNAL_SERVER_ERROR)
-      .json({ message: error.message });
+    res.status(500).json({ message: error.message });
   }
 };
 
@@ -20,11 +18,9 @@ const getTaskById = async (req, res) => {
         .status(http.status.NOT_FOUND)
         .json({ message: "Task not found" });
     }
-    res.status(http.status.OK).json({ task });
+    res.status(200).json({ task });
   } catch (error) {
-    res
-      .status(http.status.INTERNAL_SERVER_ERROR)
-      .json({ message: error.message });
+    res.status(500).json({ message: error.message });
   }
 };
 
@@ -32,11 +28,9 @@ const createTask = async (req, res) => {
   try {
     const task = new Task(req.body);
     await task.save();
-    res.status(http.status.CREATED).json({ task });
+    res.status(201).json({ task });
   } catch (error) {
-    res
-      .status(http.status.INTERNAL_SERVER_ERROR)
-      .json({ message: error.message });
+    res.status(500).json({ message: error.message });
   }
 };
 
@@ -48,15 +42,11 @@ const updateTask = async (req, res) => {
       runValidators: true,
     });
     if (!task) {
-      return res
-        .status(http.status.NOT_FOUND)
-        .json({ message: "Task not found" });
+      return res.status(404).json({ message: "Task not found" });
     }
-    res.status(http.status.OK).json({ task });
+    res.status(200).json({ task });
   } catch (error) {
-    res
-      .status(http.status.INTERNAL_SERVER_ERROR)
-      .json({ message: error.message });
+    res.status(500).json({ message: error.message });
   }
 };
 
@@ -69,11 +59,9 @@ const deleteTask = async (req, res) => {
         .status(http.status.NOT_FOUND)
         .json({ message: "Task not found" });
     }
-    res.status(http.status.OK).json({ message: "Task deleted successfully" });
+    res.status(200).json({ message: "Task deleted successfully" });
   } catch (error) {
-    res
-      .status(http.status.INTERNAL_SERVER_ERROR)
-      .json({ message: error.message });
+    res.status(500).json({ message: error.message });
   }
 };
 

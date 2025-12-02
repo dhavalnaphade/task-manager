@@ -7,7 +7,7 @@ const {
   updateTask,
   deleteTask,
 } = require("../controllers/taskController");
-const auth = require("../middleware/auth"); // Authentication middleware
+const { auth } = require("../middleware/auth"); // Authentication middleware
 
 router.get("/", auth, getAllTasks);
 router.get("/:id", auth, getTaskById);
